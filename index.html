@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>教师教案生成</title>
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">学校模板教案</p>
+          <h1>教师教案生成</h1>
+        </div>
+        <div class="status-pill" id="serverStatus">未检测</div>
+      </header>
+
+      <section class="workspace">
+        <aside class="panel">
+          <div class="panel-header">
+            <h2>资料</h2>
+            <button class="icon-button" id="checkServerButton" title="检测代理">
+              <i data-lucide="activity"></i>
+            </button>
+          </div>
+
+          <label class="field">
+            <span>代理地址</span>
+            <input id="apiBaseUrl" value="https://lesson-plan-api.gjsx.uno" />
+          </label>
+
+          <label class="upload-card">
+            <span>学校模板</span>
+            <strong id="templateName">未选择</strong>
+            <input id="templateFile" type="file" accept=".docx" />
+          </label>
+
+          <label class="upload-card">
+            <span>网上教案资源</span>
+            <strong id="sourceName">未选择</strong>
+            <input id="sourceFile" type="file" accept=".docx" />
+          </label>
+
+          <label class="upload-card">
+            <span>课程标准</span>
+            <strong id="standardName">可选</strong>
+            <input id="standardFile" type="file" accept=".docx,.txt" />
+          </label>
+
+          <div class="grid-two">
+            <label class="field">
+              <span>年级</span>
+              <input id="grade" value="七年级" />
+            </label>
+            <label class="field">
+              <span>学科</span>
+              <input id="subject" value="数学" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>课题</span>
+            <input id="topic" value="平均数、众数和中位数" />
+          </label>
+
+          <div class="grid-two">
+            <label class="field">
+              <span>课型和课时</span>
+              <input id="lessonType" value="新授课 1课时" />
+            </label>
+            <label class="field">
+              <span>时间</span>
+              <input id="lessonDate" type="date" />
+            </label>
+          </div>
+
+          <button class="primary-button" id="generateButton">
+            <i data-lucide="sparkles"></i>
+            <span>生成教案</span>
+          </button>
+        </aside>
+
+        <section class="document-panel">
+          <div class="document-toolbar">
+            <div>
+              <p class="eyebrow">预览</p>
+              <h2 id="previewTitle">教学设计</h2>
+            </div>
+            <button class="secondary-button" id="downloadButton" disabled>
+              <i data-lucide="download"></i>
+              <span>导出 Word</span>
+            </button>
+          </div>
+
+          <div class="paper" id="preview">
+            <div class="empty-state">
+              <i data-lucide="file-text"></i>
+              <p>上传教案资源后生成</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js"></script>
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="./assets/app.js"></script>
+  </body>
+</html>
